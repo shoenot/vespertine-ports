@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+ports_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+base_config="$ports_dir/x86_64-vespertine-base.cfg"
+app_config="$ports_dir/x86_64-vespertine.cfg"
+system_libs="$ports_dir/../assets/disk/System/Libraries"
+
+link_mode=executable
+for arg do
+    case "$arg" in
+        -c|-S|-E|-M|-MM|-fsyntax-only|--version|--help)
+            exec clang --config="$base_config" -fPIE "$@"
+            ;;
+        -shared)
+            link_mode=shared
+            ;;
+    esac
+done
+
+case "$link_mode" in
+    shared)
+        exec clang --config="$base_config" -fPIC \
+            -fuse-ld=lld -nostdlib -L"$system_libs" \
+            -Wl,-shared,-Bdynamic "$@" -lc
+        ;;
+    executable)
+        exec clang --config="$app_config" "$@"
+        ;;
+esac

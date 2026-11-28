@@ -12,7 +12,7 @@ CLANG_CONFIG := $(abspath x86_64-vespertine.cfg)
 
 # A launchable port opts into application packaging by providing a
 # vespertine.mk file. Upstream Makefiles and GNUmakefiles remain untouched.
-PORT_APPS := $(sort $(patsubst %/vespertine.mk,%,$(wildcard */vespertine.mk)))
+PORT_APPS := $(filter-out ncurses,$(sort $(patsubst %/vespertine.mk,%,$(wildcard */vespertine.mk))))
 PORT_PACKAGES := $(addprefix package-,$(PORT_APPS))
 
 .PHONY: all
@@ -79,9 +79,16 @@ zlib:
 # grep links against the separately installed zlib system library.
 package-grep: zlib
 
+.PHONY: ncurses
+ncurses: mlibc
+	$(MAKE) -C ncurses -f vespertine.mk install ASSETS_ROOT='$(ASSETS_ROOT)'
+
+package-nano: ncurses
+
 .PHONY: clean
 clean:
 	rm -rf mlibc/build
+	$(MAKE) -C ncurses -f vespertine.mk clean
 	for app in $(PORT_APPS); do \
 		$(MAKE) -C $$app -f vespertine.mk clean || exit 1; \
 	done
