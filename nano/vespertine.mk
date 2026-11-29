@@ -29,15 +29,14 @@ $(BUILD)/config.status: configure vespertine.mk $(TARGET_CC) \
 	      --prefix=/System \
 	      --sysconfdir=/System/POSIX/etc \
 	      --datadir=/System/POSIX/share \
-	      --enable-utf8 --disable-nls --disable-libmagic
+	      --enable-utf8 --disable-nls --disable-libmagic --disable-maintainer-mode
 
 .PHONY: install-posix-data
 
 package: install-posix-data
 
-install-posix-data: $(BUILD)/config.status nanorc
+install-posix-data: $(BUILD)/config.status
 	$(MAKE) -C "$(BUILD)/syntax" DESTDIR="$(ASSETS_ROOT)" install-data
-	install -Dm644 "$(SOURCE)/nanorc" "$(ASSETS_ROOT)/System/POSIX/etc/nanorc"
 
 build: $(BUILD)/config.status
 	$(MAKE) -C "$(BUILD)"

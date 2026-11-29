@@ -2,9 +2,9 @@
 set -eu
 
 ports_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-base_config="$ports_dir/x86_64-vespertine-base.cfg"
-app_config="$ports_dir/x86_64-vespertine.cfg"
-system_libs="$ports_dir/../assets/disk/System/Libraries"
+base_config="${VESPERTINE_BASE_CONFIG:-$ports_dir/x86_64-vespertine-base.cfg}"
+app_config="${VESPERTINE_CLANG_CONFIG:-$ports_dir/x86_64-vespertine.cfg}"
+system_libs="${VESPERTINE_SYSTEM_LIBS:-$ports_dir/../assets/disk/System/Libraries}"
 
 link_mode=executable
 for arg do
