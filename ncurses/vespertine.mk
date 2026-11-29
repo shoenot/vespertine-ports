@@ -45,7 +45,7 @@ install: build
 	awk '1; /^vt220[|]/ { print "\tsmcup=\\E[?1049h, rmcup=\\E[?1049l," }' \
 	    "$(SOURCE)/misc/terminfo.src" > "$(BUILD)/vespertine-terminfo.src"
 	cat "$(SOURCE)/vespertine.terminfo" >> "$(BUILD)/vespertine-terminfo.src"
-	tic -x -e vt220,vespertine -o "$(ASSETS_ROOT)$(TERMINFO_DIR)" \
+	tic -x -e vt220,gloam -o "$(ASSETS_ROOT)$(TERMINFO_DIR)" \
 	    "$(BUILD)/vespertine-terminfo.src"
 
 clean:
