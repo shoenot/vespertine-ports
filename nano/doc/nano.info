@@ -1,4 +1,4 @@
-This is nano.info, produced by makeinfo version 6.8 from nano.texi.
+This is nano.info, produced by makeinfo version 7.3 from nano.texi.
 
 INFO-DIR-SECTION Editors
 START-INFO-DIR-ENTRY
@@ -40,7 +40,7 @@ support.
 
    The original goal for ‘nano’ was to be a complete bug-for-bug
 emulation of Pico.  But currently the goal is to be as compatible as is
-reasonable while offering a superset of Pico’s functionality.  *Note
+reasonable while offering a superset of Pico's functionality.  *Note
 Pico compatibility:: for more details on how ‘nano’ and Pico differ.
 
    Since version 4.0, ‘nano’ no longer hard-wraps overlong lines by
@@ -176,9 +176,9 @@ edited.
      ‘Enter’ or ‘Space’) enters the corresponding Unicode character into
      the buffer.
 
-   For example, typing ‘Esc Esc 2 3 4’ enters the character "ê" — useful
-when writing about a French party.  Typing ‘M-V 0 0 2 2 c 4’ enters the
-symbol "⋄", a little diamond.
+   For example, typing ‘Esc Esc 2 3 4’ enters the character "ê" --
+useful when writing about a French party.  Typing ‘M-V 0 0 2 2 c 4’
+enters the symbol "⋄", a little diamond.
 
    Typing ‘M-V’ followed by anything other than a hexadecimal digit
 enters this keystroke verbatim into the buffer, allowing the user to
@@ -228,7 +228,7 @@ File: nano.info,  Node: The mark,  Next: Searching and replacing,  Prev: The cut
 3.5 The mark
 ============
 
-Text can be selected by first ’setting the Mark’ with ‘^6’ or ‘M-A’ and
+Text can be selected by first 'setting the Mark' with ‘^6’ or ‘M-A’ and
 then moving the cursor to the other end of the portion to be selected.
 The selected portion of text is highlighted.  This selection can now be
 cut or copied in its entirety with a single ‘^K’ or ‘M-6’.  Or the
@@ -238,7 +238,7 @@ or spell-checking session (‘^T^T’).
    On some terminals, text can be selected also by holding down ‘Shift’
 while using the cursor keys.  Holding down the ‘Ctrl’ or ‘Alt’ key too
 increases the stride.  Such a selection is cancelled upon any cursor
-movement where ‘Shift’ isn’t held.
+movement where ‘Shift’ isn't held.
 
    Cutting or copying selected text toggles off the mark automatically.
 If needed, it can be toggled off manually with another ‘^6’ or ‘M-A’.
@@ -270,7 +270,7 @@ made will not be undone).
 occurrences of the search string within the marked region will be
 replaced.
 
-   A regular expression always covers just one line — it cannot span
+   A regular expression always covers just one line -- it cannot span
 multiple lines.  And neither a search string nor a replacement string
 can contain a newline (LF).
 
@@ -402,9 +402,9 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 ‘-C DIRECTORY’
 ‘--backupdir=DIRECTORY’
      Make and keep not just one backup file, but make and keep a
-     uniquely numbered one every time a file is saved — when backups are
-     enabled.  The uniquely numbered files are stored in the specified
-     directory.
+     uniquely numbered one every time a file is saved -- when backups
+     are enabled.  The uniquely numbered files are stored in the
+     specified directory.
 
 ‘-D’
 ‘--boldtext’
@@ -416,7 +416,7 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-E’
 ‘--tabstospaces’
-     Convert each typed tab to spaces — to the number of spaces that a
+     Convert each typed tab to spaces -- to the number of spaces that a
      tab at that position would take up.  (Note: pasted tabs are not
      converted.)
 
@@ -436,7 +436,7 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-I’
 ‘--ignorercfiles’
-     Don’t look at the system’s nanorc file nor at the user’s nanorc.
+     Don't look at the system's nanorc file nor at the user's nanorc.
 
 ‘-J’
 ‘--guidestripe’
@@ -451,11 +451,11 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
      properly, it means that the terminfo terminal description that is
      used does not fully match the actual behavior of your terminal.
      This can happen when you ssh into a BSD machine, for example.)
-     Using this option disables ‘nano’’s mouse support.
+     Using this option disables ‘nano’'s mouse support.
 
 ‘-L’
 ‘--nonewlines’
-     Don’t automatically add a newline when a text does not end with
+     Don't automatically add a newline when a text does not end with
      one.  (This can cause you to save non-POSIX text files.)
 
 ‘-M’
@@ -489,11 +489,11 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 ‘-R’
 ‘--restricted’
      Read and write only the file (or files) specified on the command
-     line.  This means: don’t read or write the history files; don’t
-     allow suspending; don’t allow spell checking; don’t allow executing
-     any command in the shell; don’t allow the current buffer to be
-     saved under a different name; don’t allow appending or prepending
-     to any file; and don’t make backup files.
+     line.  This means: don't read or write the history files; don't
+     allow suspending; don't allow spell checking; don't allow executing
+     any command in the shell; don't allow the current buffer to be
+     saved under a different name; don't allow appending or prepending
+     to any file; and don't make backup files.
 
      As an exception, before the specified file or files, the nanorc
      files are read, to allow customization.  If customization should
@@ -510,9 +510,9 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-S’
 ‘--softwrap’
-     Display over multiple screen rows lines that exceed the screen’s
+     Display over multiple screen rows lines that exceed the screen's
      width.  (You can make this soft-wrapping occur at whitespace
-     instead of rudely at the screen’s edge, by using also
+     instead of rudely at the screen's edge, by using also
      ‘--atblanks’.)
 
 ‘-T NUMBER’
@@ -563,8 +563,8 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 ‘--breaklonglines’
      Automatically hard-wrap the current line when it becomes overlong,
      that is: when the line becomes wider than the value given with ‘-r’
-     (‘--fill’).  The default value for ‘-r’ is the terminal’s width
-     minus eight.  (This option is the opposite of ‘-w’ (‘--nowrap’) —
+     (‘--fill’).  The default value for ‘-r’ is the terminal's width
+     minus eight.  (This option is the opposite of ‘-w’ (‘--nowrap’) --
      the last one given takes effect.)
 
 ‘-c’
@@ -586,8 +586,8 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-f FILE’
 ‘--rcfile=FILE’
-     Read only this FILE for setting nano’s options, instead of reading
-     both the system-wide and the user’s nanorc files.
+     Read only this FILE for setting nano's options, instead of reading
+     both the system-wide and the user's nanorc files.
 
 ‘-g’
 ‘--showcursor’
@@ -611,7 +611,7 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-k’
 ‘--cutfromcursor’
-     Make the ’Cut Text’ command (normally ‘^K’) cut from the current
+     Make the 'Cut Text' command (normally ‘^K’) cut from the current
      cursor position to the end of the line, instead of cutting the
      entire line.
 
@@ -682,13 +682,13 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-u’
 ‘--unix’
-     Save a file by default in Unix format.  This overrides nano’s
+     Save a file by default in Unix format.  This overrides nano's
      default behavior of saving a file in the format that it had.  (This
      option has no effect when you also use ‘--noconvert’.)
 
 ‘-v’
 ‘--view’
-     Don’t allow the contents of the file to be altered: read-only mode.
+     Don't allow the contents of the file to be altered: read-only mode.
      This mode allows the user to open also other files for viewing,
      unless ‘--restricted’ is given too.  (Note that this option should
      NOT be used in place of correct file permissions to implement a
@@ -698,11 +698,11 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 ‘--nowrap’
      Do not automatically hard-wrap the current line when it becomes
      overlong.  This is the default.  (This option is the opposite of
-     ‘-b’ (‘--breaklonglines’) — the last one given takes effect.)
+     ‘-b’ (‘--breaklonglines’) -- the last one given takes effect.)
 
 ‘-x’
 ‘--nohelp’
-     Expert mode: don’t show the two help lines at the bottom of the
+     Expert mode: don't show the two help lines at the bottom of the
      screen.  This affects the location of the status bar as well, as in
      Expert mode it is located at the very bottom of the editor.
 
@@ -720,7 +720,7 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
 
 ‘-!’
 ‘--magic’
-     When neither the file’s name nor its first line give a clue, try
+     When neither the file's name nor its first line give a clue, try
      using libmagic to determine the applicable syntax.
 
 ‘-@’
@@ -777,7 +777,7 @@ File: nano.info,  Node: Command-line options,  Next: Feature toggles,  Prev: The
      scrolling all visible lines sideways by just the amount needed to
      keep the cursor in view.  This latter whole-window smooth sideways
      scrolling is the new default behavior.  The single-line jerky
-     sideways scrolling enabled by this option was the old behavior —
+     sideways scrolling enabled by this option was the old behavior --
      the only behavior that ‘nano’ knew.
 
 ‘-/’
@@ -806,8 +806,9 @@ File: nano.info,  Node: Feature toggles,  Next: Nanorc files,  Prev: Command-lin
 Toggles allow you to change certain aspects of the editor while you are
 editing, aspects that you would normally specify via command-line
 options or nanorc options.  Each toggle can be flicked via a Meta-key
-combination — the ‘Meta’ key is normally the ‘Alt’ key (*note Commands::
-for more details).  The following global toggles are available:
+combination -- the ‘Meta’ key is normally the ‘Alt’ key (*note
+Commands:: for more details).  The following global toggles are
+available:
 
 
 ‘Constant Cursor Position Display’
@@ -875,7 +876,7 @@ separate line, and all commands should be written in lowercase.
 
    Options that do not take an argument are unset by default.  So using
 the ‘unset’ command is only needed when wanting to override a setting
-from the system’s nanorc file in your own nanorc.  Options that take an
+from the system's nanorc file in your own nanorc.  Options that take an
 argument cannot be unset, but can be assigned the empty string.
 
    Any command-line option overrides its nanorc setting, of course.
@@ -903,7 +904,7 @@ The supported settings in a nanorc file are:
 
 ‘set allow_insecure_backup’
      When backing up files, allow the backup to succeed even if its
-     permissions can’t be (re)set due to special OS considerations.  You
+     permissions can't be (re)set due to special OS considerations.  You
      should NOT enable this option unless you are sure you need it.
 
 ‘set atblanks’
@@ -922,8 +923,8 @@ The supported settings in a nanorc file are:
 
 ‘set backupdir "DIRECTORY"’
      Make and keep not just one backup file, but make and keep a
-     uniquely numbered one every time a file is saved — when backups are
-     enabled with ‘set backup’ or ‘--backup’ or ‘-B’.  The uniquely
+     uniquely numbered one every time a file is saved -- when backups
+     are enabled with ‘set backup’ or ‘--backup’ or ‘-B’.  The uniquely
      numbered files are stored in the specified directory.
 
 ‘set boldtext’
@@ -945,9 +946,10 @@ The supported settings in a nanorc file are:
      ""')>]}".
 
 ‘set breaklonglines’
-     Automatically hard-wrap the current line when it becomes overlong —
-     that is: when the line becomes wider than the value given with ‘set
-     fill’ (which defaults to the width of the terminal minus eight).
+     Automatically hard-wrap the current line when it becomes overlong
+     -- that is: when the line becomes wider than the value given with
+     ‘set fill’ (which defaults to the width of the terminal minus
+     eight).
 
 ‘set casesensitive’
      Do case-sensitive searches by default.
@@ -1022,7 +1024,7 @@ The supported settings in a nanorc file are:
      (but unprefixable) color names are: ‘pink’, ‘purple’, ‘mauve’,
      ‘lagoon’, ‘mint’, ‘lime’, ‘peach’, ‘orange’, ‘latte’, ‘rosy’,
      ‘beet’, ‘plum’, ‘sea’, ‘sky’, ‘slate’, ‘teal’, ‘sage’, ‘brown’,
-     ‘ocher’, ‘sand’, ‘tawny’, ‘brick’, ‘crimson’, and ‘normal’ — where
+     ‘ocher’, ‘sand’, ‘tawny’, ‘brick’, ‘crimson’, and ‘normal’ -- where
      ‘normal’ means the default foreground or background color.  On such
      emulators, the color may also be specified as a three-digit
      hexadecimal number prefixed with ‘#’, with the digits representing
@@ -1042,7 +1044,7 @@ The supported settings in a nanorc file are:
      Use vim-style lock-files when editing files.
 
 ‘set magic’
-     When neither the file’s name nor its first line give a clue, try
+     When neither the file's name nor its first line give a clue, try
      using libmagic to determine the applicable syntax.  (Calling
      libmagic can be relatively time consuming.  It is therefore not
      done by default.)
@@ -1085,13 +1087,13 @@ The supported settings in a nanorc file are:
      deprecated.)
 
 ‘set noconvert’
-     Don’t convert files from DOS format.
+     Don't convert files from DOS format.
 
 ‘set nohelp’
-     Don’t display the help lists at the bottom of the screen.
+     Don't display the help lists at the bottom of the screen.
 
 ‘set nonewlines’
-     Don’t automatically add a newline when a text does not end with
+     Don't automatically add a newline when a text does not end with
      one.  (This can cause you to save non-POSIX text files.)
 
 ‘set nowrap’
@@ -1148,7 +1150,7 @@ The supported settings in a nanorc file are:
      properly, it means that the terminfo terminal description that is
      used does not fully match the actual behavior of your terminal.
      This can happen when you ssh into a BSD machine, for example.)
-     Using this option disables ‘nano’’s mouse support.
+     Using this option disables ‘nano’'s mouse support.
 
 ‘set rebinddelete’
      Interpret the ‘Delete’ and ‘Backspace’ keys differently so that
@@ -1161,7 +1163,7 @@ The supported settings in a nanorc file are:
      ‘nano’ are of the extended type (ERE).
 
 ‘set saveonexit’
-     Save a changed buffer automatically on exit (‘^X’); don’t prompt.
+     Save a changed buffer automatically on exit (‘^X’); don't prompt.
 
 ‘set scrollercolor FGCOLOR,BGCOLOR’
      Use this color combination for the indicator alias “scrollbar”.
@@ -1184,9 +1186,9 @@ The supported settings in a nanorc file are:
      beginning of the line.
 
 ‘set softwrap’
-     Display lines that exceed the screen’s width over multiple screen
+     Display lines that exceed the screen's width over multiple screen
      lines.  (You can make this soft-wrapping occur at whitespace
-     instead of rudely at the screen’s edge, by using also ‘set
+     instead of rudely at the screen's edge, by using also ‘set
      atblanks’.)
 
 ‘set solosidescroll’
@@ -1195,7 +1197,7 @@ The supported settings in a nanorc file are:
      scrolling all visible lines sideways by just the amount needed to
      keep the cursor in view.  This latter whole-window smooth sideways
      scrolling is the new default behavior.  The single-line jerky
-     sideways scrolling enabled by this option was the old behavior —
+     sideways scrolling enabled by this option was the old behavior --
      the only behavior that ‘nano’ knew.
 
 ‘set speller "PROGRAM [ARGUMENT ...]"’
@@ -1227,7 +1229,7 @@ The supported settings in a nanorc file are:
      greater than 0.  The default value is 8.
 
 ‘set tabstospaces’
-     Convert each typed tab to spaces — to the number of spaces that a
+     Convert each typed tab to spaces -- to the number of spaces that a
      tab at that position would take up.  (Note: pasted tabs are not
      converted.)
 
@@ -1240,7 +1242,7 @@ The supported settings in a nanorc file are:
      hard-wrapping occurs or when text is justified.
 
 ‘set unix’
-     Save a file by default in Unix format.  This overrides nano’s
+     Save a file by default in Unix format.  This overrides nano's
      default behavior of saving a file in the format that it had.  (This
      option has no effect when you also use ‘set noconvert’.)
 
@@ -1320,7 +1322,7 @@ following commands in a nanorc file:
      command-line option followed by the NAME.
 
      The ‘default’ syntax is special: it takes no FILEREGEX, and applies
-     to files that don’t match any syntax’s regexes.  The ‘none’ syntax
+     to files that don't match any syntax's regexes.  The ‘none’ syntax
      is reserved; specifying it on the command line is the same as not
      having a syntax at all.
 
@@ -1374,7 +1376,7 @@ following commands in a nanorc file:
      (but unprefixable) color names are: ‘pink’, ‘purple’, ‘mauve’,
      ‘lagoon’, ‘mint’, ‘lime’, ‘peach’, ‘orange’, ‘latte’, ‘rosy’,
      ‘beet’, ‘plum’, ‘sea’, ‘sky’, ‘slate’, ‘teal’, ‘sage’, ‘brown’,
-     ‘ocher’, ‘sand’, ‘tawny’, ‘brick’, ‘crimson’, and ‘normal’ — where
+     ‘ocher’, ‘sand’, ‘tawny’, ‘brick’, ‘crimson’, and ‘normal’ -- where
      ‘normal’ means the default foreground or background color.  On such
      emulators, the color may also be specified as a three-digit
      hexadecimal number prefixed with ‘#’, with the digits representing
@@ -1413,7 +1415,7 @@ following commands in a nanorc file:
      Extend the syntax previously defined as "NAME" with another
      COMMAND.  This allows you to add a new ‘color’, ‘icolor’, ‘header’,
      ‘magic’, ‘formatter’, ‘linter’, ‘comment’, or ‘tabgives’ command to
-     an already defined syntax — useful when you want to slightly
+     an already defined syntax -- useful when you want to slightly
      improve a syntax defined in one of the system-installed files
      (which normally are not writable).
 
@@ -1481,7 +1483,7 @@ braced name is unfitting.
 Rebinding ‘^[’ (Esc) is not possible, because its keycode is the starter
 byte of Meta keystrokes and escape sequences.  Rebinding any of the
 dedicated cursor-moving keys (Home, End, PageUp, PageDown, and the
-arrows) is not possible.  On some terminals it’s not possible to rebind
+arrows) is not possible.  On some terminals it's not possible to rebind
 ‘^H’ (unless ‘--raw’ is used) because its keycode is identical to that
 of the Backspace key.
 
@@ -1508,12 +1510,12 @@ of the Backspace key.
      position), or into a new buffer when option ‘newbuffer’ is set.
 
 ‘whereis’
-     Starts a forward search for text in the current buffer — or for
+     Starts a forward search for text in the current buffer -- or for
      filenames matching a string in the current list in the file
      browser.
 
 ‘wherewas’
-     Starts a backward search for text in the current buffer — or for
+     Starts a backward search for text in the current buffer -- or for
      filenames matching a string in the current list in the file
      browser.
 
@@ -1567,9 +1569,9 @@ of the Backspace key.
      and characters in the current buffer (or in the marked region).
 
 ‘execute’
-     Prompts for a program to execute.  The program’s output will be
-     inserted into the current buffer — or into a new buffer when ‘M-F’
-     is toggled.  When the program’s name is preceded by a pipe symbol
+     Prompts for a program to execute.  The program's output will be
+     inserted into the current buffer -- or into a new buffer when ‘M-F’
+     is toggled.  When the program's name is preceded by a pipe symbol
      (‘|’), then the current buffer (or the marked region) is piped to
      the program, and the output of the program replaces the buffer (or
      the marked region).
@@ -1749,8 +1751,8 @@ of the Backspace key.
      Deletes the character before the cursor.
 
 ‘recordmacro’
-     Starts the recording of keystrokes — the keystrokes are stored as a
-     macro.  When already recording, the recording is stopped.
+     Starts the recording of keystrokes -- the keystrokes are stored as
+     a macro.  When already recording, the recording is stopped.
 
 ‘runmacro’
      Replays the keystrokes of the last recorded macro.
@@ -1867,7 +1869,7 @@ of the Backspace key.
 
 ‘autoindent’
      Toggles whether a newly created line will contain the same amount
-     of leading whitespace as the preceding line — or as the next line
+     of leading whitespace as the preceding line -- or as the next line
      if the preceding line is the beginning of a paragraph.
 
 ‘cutfromcursor’
@@ -1897,32 +1899,32 @@ of the Backspace key.
      The search menu (AKA whereis).
 
 ‘replace’
-     The ’search to replace’ menu.
+     The 'search to replace' menu.
 
 ‘replacewith’
-     The ’replace with’ menu, which comes up after ’search to replace’.
+     The 'replace with' menu, which comes up after 'search to replace'.
 
 ‘yesno’
-     The ’yesno’ menu, where the Yes/No/All/Cancel question is asked.
+     The 'yesno' menu, where the Yes/No/All/Cancel question is asked.
 
 ‘gotoline’
-     The ’goto line (and column)’ menu.
+     The 'goto line (and column)' menu.
 
 ‘writeout’
-     The ’write file’ menu.
+     The 'write file' menu.
 
 ‘insert’
-     The ’insert file’ menu.
+     The 'insert file' menu.
 
 ‘browser’
-     The ’file browser’ menu, for selecting a file to be opened or
+     The 'file browser' menu, for selecting a file to be opened or
      inserted or written to.
 
 ‘whereisfile’
-     The ’search for a file’ menu in the file browser.
+     The 'search for a file' menu in the file browser.
 
 ‘gotodir’
-     The ’go to directory’ menu in the file browser.
+     The 'go to directory' menu in the file browser.
 
 ‘execute’
      The menu for inserting the output from an external command, or for
@@ -1975,10 +1977,10 @@ between the two editors:
 
 ‘Interactive Replace’
      Instead of allowing you to replace either just one occurrence of a
-     search string or all of them, ‘nano’’s replace function is
+     search string or all of them, ‘nano’'s replace function is
      interactive: it pauses at each found search string and asks whether
      to replace this instance.  You can then choose Yes, or No (skip
-     this one), or All (don’t ask any more), or Cancel (stop with
+     this one), or All (don't ask any more), or Cancel (stop with
      replacing).
 
 ‘Search and Replace History’
@@ -2003,7 +2005,7 @@ between the two editors:
 ‘Spell Checking’
      In the internal spell checker misspelled words are sorted
      alphabetically and trimmed for uniqueness, such that the strings
-     ’Aplpe’ and ’aplpe’ will be offered for correction separately.
+     'Aplpe' and 'aplpe' will be offered for correction separately.
 
 ‘Writing Selected Text to Files’
      When using the Write-Out key (‘^O’), text that has been selected
@@ -2016,10 +2018,10 @@ between the two editors:
      file, it can also read the output of a command to be run (‘^X’).
 
 ‘Reading from Working Directory’
-     By default, Pico reads files from the user’s home directory (when
+     By default, Pico reads files from the user's home directory (when
      using ‘^R’), but it writes files to the current working directory
      (when using ‘^O’).  ‘nano’ makes this symmetrical: always reading
-     from and writing to the current working directory — the directory
+     from and writing to the current working directory -- the directory
      that ‘nano’ was started in.
 
 ‘File Browser’
@@ -2088,7 +2090,7 @@ compiling programs with autoconf support:
 ‘--disable-libmagic’
      Exclude the code for using the library of magic-number tests (for
      determining the file type and thus which syntax to use for coloring
-     — in most cases the regexes for filename and header line will be
+     -- in most cases the regexes for filename and header line will be
      enough).
 
 ‘--disable-linenumbers’
@@ -2148,7 +2150,7 @@ compiling programs with autoconf support:
 
 ‘--enable-debug’
      Include some code for runtime debugging output.  This can get
-     messy, so chances are you only want this feature when you’re
+     messy, so chances are you only want this feature when you're
      working on the nano source.
 
 ‘--disable-nls’
@@ -2166,40 +2168,39 @@ compiling programs with autoconf support:
      override that detection.
 
 ‘--enable-altrcname=NAME’
-     Use the file with the given NAME (in the user’s home directory) as
-     nano’s settings file, instead of the default ‘.nanorc’.
-
+     Use the file with the given NAME (in the user's home directory) as
+     nano's settings file, instead of the default ‘.nanorc’.
 
 
 Tag Table:
 Node: Top199
 Node: Introduction579
-Node: Invoking2714
-Node: Editor basics4314
-Node: Screen layout4616
-Node: Entering text5704
-Node: Commands6939
-Node: The cutbuffer7736
-Node: The mark8301
-Node: Searching and replacing9274
-Node: Using the mouse10704
-Node: Anchors11489
-Node: Macros12419
-Node: Exit status13231
-Node: The help viewer13549
-Node: The file browser13973
-Node: Command-line options14864
-Ref: --speller25636
-Node: Feature toggles31716
-Node: Nanorc files33788
-Node: Settings35341
-Ref: set keycolor40304
-Ref: set matchbrackets42462
-Ref: Whitespace51295
-Node: Syntax highlighting52473
-Node: Rebinding keys60233
-Node: Pico compatibility77164
-Node: Building and its options81707
+Node: Invoking2712
+Node: Editor basics4312
+Node: Screen layout4614
+Node: Entering text5702
+Node: Commands6936
+Node: The cutbuffer7733
+Node: The mark8298
+Node: Searching and replacing9265
+Node: Using the mouse10694
+Node: Anchors11479
+Node: Macros12409
+Node: Exit status13221
+Node: The help viewer13539
+Node: The file browser13963
+Node: Command-line options14854
+Ref: --speller25585
+Node: Feature toggles31655
+Node: Nanorc files33726
+Node: Settings35277
+Ref: set keycolor40241
+Ref: set matchbrackets42396
+Ref: Whitespace51211
+Node: Syntax highlighting52389
+Node: Rebinding keys60143
+Node: Pico compatibility77023
+Node: Building and its options81551
 
 End Tag Table
 
