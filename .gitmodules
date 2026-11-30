@@ -5,3 +5,6 @@
 	path = mlibc
 	url = https://github.com/shoenot/mlibc.git
 	branch = vespertine
+[submodule "fastfetch"]
+	path = fastfetch
+	url = https://github.com/shoenot/fastfetch
