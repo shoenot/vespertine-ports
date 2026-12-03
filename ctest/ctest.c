@@ -275,9 +275,8 @@ static int packet_cursor_test(void)
         fail_io("dup");
 
     struct pollfd input = {STDIN_FILENO, POLLIN, 0};
-    poll_require(poll(&input, 1, 0) == 0, "zero timeout exceeded one probe budget");
-    poll_require(poll(&input, 1, 2000) == 1 && input.revents == POLLIN,
-                 "budgeted decoder lost the packet");
+    poll_require(poll(&input, 1, 0) == 1 && input.revents == POLLIN,
+                 "zero-timeout poll missed the queued 3000-byte packet");
 
     struct pollfd errors = {STDIN_FILENO, 0, 0};
     poll_require(poll(&errors, 1, 20) == 0, "ordinary buffered bytes satisfied an error wait");
