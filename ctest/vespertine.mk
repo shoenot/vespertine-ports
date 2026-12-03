@@ -12,6 +12,7 @@ LIBVESPERTINE := $(SDK)/Libraries/libvespertine.a
 build: $(BINARY_PATH)
 
 $(BINARY_PATH): ctest.c $(CLANG_CONFIG) $(LIBVESPERTINE) \
+				$(SDK)/Headers/vespertine/pipeline.h \
 				$(SDK)/Headers/vespertine/service.h \
 				$(SDK)/Headers/vespertine/system.h 
 	clang --config "$(CLANG_CONFIG)" -o "$@" "$<" "$(LIBVESPERTINE)"

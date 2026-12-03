@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <vespertine/pipeline.h>
 #include <vespertine/service.h>
 
 #define CAP_VREG_CONNECT       0x2101
@@ -296,8 +297,126 @@ static int packet_cursor_test(void)
     return 0;
 }
 
+static void set_nonblocking(int fd)
+{
+    int flags = fcntl(fd, F_GETFL);
+    if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0)
+        fail_io("set O_NONBLOCK");
+}
+
+static int packet_first_input(int probe)
+{
+    set_nonblocking(STDIN_FILENO);
+    if (probe) {
+        struct pollfd fd = {STDIN_FILENO, POLLIN, 0};
+        poll_require(poll(&fd, 1, 0) == 1 && (fd.revents & POLLIN),
+                     "first poll missed a queued byte packet");
+    }
+    char byte;
+    poll_require(read(STDIN_FILENO, &byte, 1) == 1 && byte == 'a',
+                 "first nonblocking read missed a queued byte packet");
+    return 0;
+}
+
+static int packet_output_test(int expected_events)
+{
+    int alias = dup(STDOUT_FILENO);
+    if (alias < 0)
+        fail_io("dup stdout");
+
+    set_nonblocking(alias);
+    int flags = fcntl(STDOUT_FILENO, F_GETFL);
+    poll_require(flags >= 0 && (flags & O_NONBLOCK), "flag did not reach stdout");
+
+    struct pollfd fd = {STDOUT_FILENO, POLLOUT, 0};
+    int ready = poll(&fd, 1, 0);
+    poll_require(ready == (expected_events != 0) && fd.revents == expected_events,
+                 "unexpected stdout readiness");
+    unsigned char data[4096];
+    memset(data, 'b', sizeof(data));
+
+    ssize_t count = write(STDOUT_FILENO, data, sizeof(data));
+    if (expected_events == POLLOUT)
+        poll_require(count == sizeof(data), "writable pipe missed atomic write");
+    else
+        poll_require(count == -1 && errno == (expected_events ? EPIPE : EAGAIN),
+                     "wrong error for atomic write");
+    if (close(alias) < 0)
+        fail_io("close stdout alias");
+    return 0;
+}
+
+static int packet_forward(int mixed)
+{
+    int input = dup(STDIN_FILENO);
+    int output = dup(STDOUT_FILENO);
+    if (input < 0 || output < 0)
+        fail_io("dup packet fds");
+
+    if (mixed) {
+        struct pollfd fd = {STDIN_FILENO, POLLIN, 0};
+        poll_require(poll(&fd, 1, 0) == 1 && (fd.revents & POLLIN),
+                     "poll did not prepare a typed projection");
+        if (dup2(output, STDIN_FILENO) < 0 || dup2(input, STDOUT_FILENO) < 0)
+            fail_io("replace packet fd slots");
+        set_nonblocking(input);
+        vespertine_packet_t *packet;
+        poll_require(vespertine_packet_read(STDIN_FILENO, &packet) == EBADF,
+                     "item read used the original fd");
+    }
+
+    unsigned count = 0;
+    for (;;) {
+        if (mixed && count == 2) {
+            char byte;
+            poll_require(read(input, &byte, 1) == 1 && byte == 'x',
+                         "byte read did not resume at the next packet");
+            vespertine_packet_t *packet;
+            poll_require(vespertine_packet_read(input, &packet) == EINVAL && !packet,
+                         "item read consumed a partially projected packet");
+            expect_bytes(input, "yz", 2);
+            ++count;
+        }
+
+        vespertine_packet_t *packet;
+        poll_require(!vespertine_packet_read(input, &packet), "item read failed");
+        if (!packet)
+            break;
+        if (mixed) {
+            vespertine_packet_view_t view;
+            check("packet view", vespertine_packet_view(packet, &view));
+            if (count == 1)
+                poll_require(view.display && view.display_len == sizeof("Tuesday") - 1
+                        && !memcmp(view.display, "Tuesday", view.display_len),
+                        "item display changed after poll");
+            poll_require(vespertine_packet_write(STDOUT_FILENO, packet) == EBADF,
+                         "item write used the original fd");
+        }
+        poll_require(!vespertine_packet_write(output, packet), "item forwarding failed");
+        vespertine_packet_destroy(packet);
+        ++count;
+    }
+    if (mixed)
+        poll_require(count == 3, "missing schema, value, or bytes");
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
+    if (argc == 2 && strcmp(argv[1], "packet-first-read") == 0)
+        return packet_first_input(0);
+    if (argc == 2 && strcmp(argv[1], "packet-first-poll") == 0)
+        return packet_first_input(1);
+    if (argc == 2 && strcmp(argv[1], "packet-output-full") == 0)
+        return packet_output_test(0);
+    if (argc == 2 && strcmp(argv[1], "packet-output-ready") == 0)
+        return packet_output_test(POLLOUT);
+    if (argc == 2 && strcmp(argv[1], "packet-output-closed") == 0)
+        return packet_output_test(POLLERR);
+    if (argc == 2 && strcmp(argv[1], "packet-forward") == 0)
+        return packet_forward(0);
+    if (argc == 2 && strcmp(argv[1], "packet-mixed") == 0)
+        return packet_forward(1);
     if (argc == 2 && strcmp(argv[1], "packet-cursor") == 0)
         return packet_cursor_test();
     if (argc == 2 && strcmp(argv[1], "packet-poll") == 0)
