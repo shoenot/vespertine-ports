@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.ls"
+name = "ls"
+version = "1.57"
+description = "ls"
+
+[bundle]
+
+[[file]]
+from = "bin/ls"
+to = "/System/POSIX/bin/ls"

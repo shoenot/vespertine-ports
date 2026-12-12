@@ -1,0 +1,9 @@
+[package]
+id = "ports.openbsd.cp"
+name = "cp"
+version = "1.53"
+description = "cp"
+
+[[file]]
+from = "bin/cp"
+to = "/System/POSIX/bin/cp"

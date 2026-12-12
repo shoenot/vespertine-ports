@@ -1,0 +1,11 @@
+[application]
+name = "grep"
+id = "ports.openbsd.grep"
+version = "1.68"
+
+[entrypoints.main]
+binary = "grep"
+ 
+
+[arguments]
+rights = ["read", "traverse", "list"]

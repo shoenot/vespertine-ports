@@ -1,0 +1,14 @@
+[application]
+name = "cp"
+id = "ports.openbsd.cp"
+version = "1.53"
+
+[entrypoints.main]
+binary = "cp"
+ 
+
+[cwd]
+rights = ["create", "traverse", "list", "read", "write"]
+
+[arguments]
+rights = ["traverse", "list", "read"]

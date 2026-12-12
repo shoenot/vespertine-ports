@@ -1,0 +1,22 @@
+[package]
+id = "ports.vim.vim"
+name = "vim"
+version = "9.2.1514"
+description = "Vim"
+
+[bundle]
+
+[[file]]
+from = "bin/vim"
+to = "/System/POSIX/bin/vim"
+
+[[file]]
+from = "bin/xxd"
+to = "/System/POSIX/bin/xxd"
+
+[[tree]]
+from = "System/POSIX/share/vim"
+to = "/System/POSIX/share/vim"
+
+[build]
+depends = ["ncurses"]

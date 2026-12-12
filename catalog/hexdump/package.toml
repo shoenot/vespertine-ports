@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.hexdump"
+name = "hexdump"
+version = "1.20"
+description = "hexdump"
+
+[bundle]
+
+[[file]]
+from = "bin/hexdump"
+to = "/System/POSIX/bin/hexdump"

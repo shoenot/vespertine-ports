@@ -1,0 +1,11 @@
+[package]
+id = "ports.fastfetch-cli.fastfetch"
+name = "fastfetch"
+version = "2.72.0"
+description = "fastfetch"
+
+[bundle]
+
+[[file]]
+from = "bin/fastfetch"
+to = "/System/POSIX/bin/fastfetch"

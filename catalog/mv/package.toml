@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.mv"
+name = "mv"
+version = "1.47"
+description = "mv"
+
+[bundle]
+
+[[file]]
+from = "bin/mv"
+to = "/System/POSIX/bin/mv"

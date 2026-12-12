@@ -1,0 +1,28 @@
+[application]
+name = "ctest"
+id = "core.vespertine.ctest"
+
+[entrypoints.main]
+binary = "ctest"
+
+[[bind]]
+service = "VRegistry"
+
+[arguments]
+rights = ["read", "write", "create"]
+
+[[bind]]
+capability = "spawn"
+
+[[bind]]
+tree = "/Programs/ctest.app"
+rights = ["traverse", "list", "read", "execute"]
+
+[[bind]]
+home = true
+rights = ["traverse", "list", "read", "write", "create", "remove", "execute", "mutate"]
+
+[[bind]]
+device = "Null"
+at = "/dev/null"
+rights = ["read", "write"]

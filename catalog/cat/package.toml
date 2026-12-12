@@ -1,0 +1,8 @@
+[package]
+id = "ports.openbsd.cat"
+name = "cat"
+version = "1.34"
+
+[[file]]
+from = "bin/cat"
+to = "/System/POSIX/bin/cat"

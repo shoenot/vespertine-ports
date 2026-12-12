@@ -1,0 +1,8 @@
+[application]
+name = "cowsay"
+id = "ports.0xAether.cowsay"
+version = "1.0"
+
+[entrypoints.main]
+binary = "cowsay"
+ 

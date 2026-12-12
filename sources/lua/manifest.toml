@@ -1,0 +1,22 @@
+[application]
+name = "Lua"
+id = "ports.puc-rio.lua"
+version = "5.5.1"
+
+[entrypoints.main]
+binary = "lua"
+ 
+
+[entrypoints.luac]
+binary = "luac"
+ 
+
+[[accept]]
+capability = "term-control"
+optional = true
+
+[arguments]
+rights = ["read", "write", "create"]
+
+[cwd]
+rights = ["traverse", "list", "read", "write", "create"]

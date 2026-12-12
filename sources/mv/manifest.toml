@@ -1,0 +1,13 @@
+[application]
+name = "mv"
+id = "ports.openbsd.mv"
+version = "1.47"
+
+[entrypoints.main]
+binary = "mv"
+
+[cwd]
+rights = ["create", "traverse", "list", "read", "write", "remove"]
+
+[arguments]
+rights = ["traverse", "list", "read"]

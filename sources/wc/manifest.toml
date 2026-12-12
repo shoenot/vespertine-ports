@@ -1,0 +1,11 @@
+[application]
+name = "wc"
+id = "ports.openbsd.wc"
+version = "1.32"
+
+[entrypoints.main]
+binary = "wc"
+ 
+
+[arguments]
+rights = ["read"]

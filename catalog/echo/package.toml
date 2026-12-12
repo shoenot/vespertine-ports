@@ -1,0 +1,9 @@
+[package]
+id = "ports.openbsd.echo"
+name = "echo"
+version = "1.12"
+description = "echo"
+
+[[file]]
+from = "bin/echo"
+to = "/System/POSIX/bin/echo"

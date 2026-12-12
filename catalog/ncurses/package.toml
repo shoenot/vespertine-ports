@@ -1,0 +1,16 @@
+[package]
+id = "ports.gnu.ncurses"
+name = "ncurses"
+version = "6.6"
+
+[[tree]]
+from = "System/POSIX/share/terminfo"
+to = "/System/POSIX/share/terminfo"
+
+[[tree]]
+from = "System/Headers"
+to = "/System/Headers"
+
+[[tree]]
+from = "System/Libraries"
+to = "/System/Libraries"

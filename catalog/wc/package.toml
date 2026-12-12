@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.wc"
+name = "wc"
+version = "1.32"
+description = "wc"
+
+[bundle]
+
+[[file]]
+from = "bin/wc"
+to = "/System/POSIX/bin/wc"

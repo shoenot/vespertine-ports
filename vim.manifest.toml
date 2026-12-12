@@ -1,0 +1,41 @@
+[application]
+name = "Vim"
+id = "ports.vim.vim"
+version = "9.2.1514"
+
+[entrypoints.main]
+binary = "vim"
+
+[[bind]]
+tree = "/System/POSIX/share/vim"
+rights = ["traverse", "list", "read"]
+
+[[bind]]
+tree = "/System/POSIX/share/terminfo"
+rights = ["traverse", "list", "read"]
+
+[[bind]]
+tree = "/System/POSIX/bin"
+at = "/bin"
+rights = ["traverse", "list", "read", "execute"]
+
+[[bind]]
+home = true
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
+
+[[bind]]
+capability = "spawn"
+
+[[bind]]
+device = "Null"
+at = "/dev/null"
+rights = ["read", "write"]
+
+[[accept]]
+capability = "term-control"
+
+[arguments]
+rights = ["read", "write", "create"]
+
+[cwd]
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]

@@ -1,0 +1,28 @@
+[application]
+name = "GNU nano"
+id = "ports.gnu.nano"
+version = "9.3"
+
+[entrypoints.main]
+binary = "nano"
+
+[[bind]]
+tree = "/System/POSIX/share/terminfo"
+at = "/share/terminfo"
+rights = ["traverse", "list", "read"]
+
+[[bind]]
+tree = "/System/POSIX/etc/nanorc"
+at = "/etc/nanorc"
+rights = ["traverse", "list", "read"]
+
+[[bind]]
+tree = "/System/POSIX/share/nano"
+at = "/share/nano"
+rights = ["traverse", "list", "read"]
+
+[[accept]]
+capability = "term-control"
+
+[arguments]
+rights = ["read", "write", "create"]

@@ -1,0 +1,7 @@
+[package]
+id = "ports.antirez.kilo"
+name = "kilo"
+version = "1.0"
+description = "Kilo"
+
+[bundle]

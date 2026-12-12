@@ -1,0 +1,9 @@
+[submodule "zlib"]
+	path = sources/zlib
+	url = https://github.com/madler/zlib
+[submodule "vim"]
+	path = sources/vim
+	url = https://github.com/vim/vim
+[submodule "fastfetch"]
+	path = sources/fastfetch
+	url = https://github.com/shoenot/fastfetch

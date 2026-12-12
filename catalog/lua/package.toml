@@ -1,0 +1,23 @@
+[package]
+id = "ports.puc-rio.lua"
+name = "lua"
+version = "5.5.1"
+description = "Lua"
+
+[bundle]
+
+[[file]]
+from = "bin/lua"
+to = "/System/POSIX/bin/lua"
+
+[[file]]
+from = "bin/luac"
+to = "/System/POSIX/bin/luac"
+
+[[tree]]
+from = "System/Libraries"
+to = "/System/Libraries"
+
+[[tree]]
+from = "System/Headers"
+to = "/System/Headers"

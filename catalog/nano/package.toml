@@ -1,0 +1,18 @@
+[package]
+id = "ports.gnu.nano"
+name = "nano"
+version = "9.3"
+description = "nano"
+
+[bundle]
+
+[[tree]]
+from = "System/POSIX/share/nano"
+to = "/System/POSIX/share/nano"
+
+[build]
+depends = ["ncurses"]
+
+[[file]]
+from = "bin/nano"
+to = "/System/POSIX/bin/nano"

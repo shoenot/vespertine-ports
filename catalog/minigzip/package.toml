@@ -1,0 +1,10 @@
+[package]
+id = "ports.madler.minigzip"
+name = "minigzip"
+version = "0"
+description = "minigzip"
+
+[bundle]
+
+[build]
+depends = ["zlib"]

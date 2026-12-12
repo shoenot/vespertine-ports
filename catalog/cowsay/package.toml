@@ -1,0 +1,7 @@
+[package]
+id = "ports.0xAether.cowsay"
+name = "cowsay"
+version = "1.0"
+description = "cowsay"
+
+[bundle]

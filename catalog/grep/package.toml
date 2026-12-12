@@ -1,0 +1,14 @@
+[package]
+id = "ports.openbsd.grep"
+name = "grep"
+version = "1.68"
+description = "grep"
+
+[bundle]
+
+[[file]]
+from = "bin/grep"
+to = "/System/POSIX/bin/grep"
+
+[build]
+depends = ["zlib"]

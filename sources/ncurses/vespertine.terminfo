@@ -1,0 +1,4 @@
+gloam|vespertine|Gloam terminal emulator,
+    smcup=\E[?1049h,
+    rmcup=\E[?1049l,
+    use=vt220,

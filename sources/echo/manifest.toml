@@ -1,0 +1,10 @@
+[application]
+name = "echo"
+id = "ports.openbsd.echo"
+version = "1.12"
+
+[entrypoints.main]
+binary = "echo"
+
+[arguments]
+rights = ["read", "traverse", "list"]

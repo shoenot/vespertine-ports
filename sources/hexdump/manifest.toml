@@ -1,0 +1,10 @@
+[application]
+name = "hexdump"
+id = "ports.openbsd.hexdump"
+version = "1.20"
+
+[entrypoints.main]
+binary = "hexdump"
+
+[arguments]
+rights = ["read"]

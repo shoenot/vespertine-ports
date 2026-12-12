@@ -1,0 +1,15 @@
+[package]
+id = "ports.busybox.hush"
+name = "hush"
+version = "1.39.0"
+description = "hush"
+
+[bundle]
+
+[[file]]
+from = "bin/hush"
+to = "/System/POSIX/bin/sh"
+
+[[file]]
+from = "bin/hush"
+to = "/System/POSIX/bin/hush"
