@@ -1,0 +1,13 @@
+[application]
+name = "rm"
+id = "ports.openbsd.rm"
+version = "1.45"
+
+[entrypoints.main]
+binary = "rm"
+
+[cwd]
+rights = ["create", "traverse", "list", "read", "write", "remove"]
+
+[arguments]
+rights = ["traverse", "list", "read"]

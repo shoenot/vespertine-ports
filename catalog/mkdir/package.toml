@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.mkdir"
+name = "mkdir"
+version = "1.31"
+description = "mkdir"
+
+[bundle]
+
+[[file]]
+from = "bin/mkdir"
+to = "/System/POSIX/bin/mkdir"

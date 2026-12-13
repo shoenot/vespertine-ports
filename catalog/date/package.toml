@@ -1,0 +1,9 @@
+[package]
+id = "ports.openbsd.date"
+name = "date"
+version = "1.61"
+description = "date"
+
+[[file]]
+from = "bin/date"
+to = "/System/POSIX/bin/date"

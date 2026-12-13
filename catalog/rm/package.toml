@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.rm"
+name = "rm"
+version = "1.45"
+description = "rm"
+
+[bundle]
+
+[[file]]
+from = "bin/rm"
+to = "/System/POSIX/bin/rm"

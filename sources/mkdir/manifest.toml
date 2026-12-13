@@ -1,0 +1,13 @@
+[application]
+name = "mkdir"
+id = "ports.openbsd.mkdir"
+version = "1.31"
+
+[entrypoints.main]
+binary = "mkdir"
+
+[cwd]
+rights = ["create", "traverse", "list", "read", "write", "remove"]
+
+[arguments]
+rights = ["traverse", "list", "read"]

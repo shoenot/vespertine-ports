@@ -1,0 +1,10 @@
+[application]
+name = "date"
+id = "ports.openbsd.date"
+version = "1.61"
+
+[entrypoints.main]
+binary = "date"
+
+[arguments]
+rights = ["read", "traverse", "list"]

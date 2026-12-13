@@ -1,0 +1,10 @@
+[application]
+name = "sleep"
+id = "ports.openbsd.sleep"
+version = "1.29"
+
+[entrypoints.main]
+binary = "sleep"
+
+[arguments]
+rights = ["read"]

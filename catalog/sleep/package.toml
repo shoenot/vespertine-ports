@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.sleep"
+name = "sleep"
+version = "1.29"
+description = "rmdir"
+
+[bundle]
+
+[[file]]
+from = "bin/sleep"
+to = "/System/POSIX/bin/sleep"

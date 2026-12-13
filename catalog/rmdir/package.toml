@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.rmdir"
+name = "rmdir"
+version = "1.15"
+description = "rmdir"
+
+[bundle]
+
+[[file]]
+from = "bin/rmdir"
+to = "/System/POSIX/bin/rmdir"

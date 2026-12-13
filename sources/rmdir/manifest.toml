@@ -1,0 +1,13 @@
+[application]
+name = "rmdir"
+id = "ports.openbsd.rmdir"
+version = "1.15"
+
+[entrypoints.main]
+binary = "rmdir"
+
+[cwd]
+rights = ["create", "traverse", "list", "read", "write", "remove"]
+
+[arguments]
+rights = ["traverse", "list", "read"]
