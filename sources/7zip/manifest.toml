@@ -1,0 +1,13 @@
+[application]
+name = "7zip"
+id = "ports.ip7z.7zip"
+version = "26.06"
+
+[entrypoints.main]
+binary = "7z"
+
+[arguments]
+rights = ["read", "write", "create", "remove"]
+
+[cwd]
+rights = ["traverse", "list", "read", "write", "create", "remove"]

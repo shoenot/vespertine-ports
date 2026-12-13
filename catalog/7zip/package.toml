@@ -1,0 +1,11 @@
+[package]
+id = "ports.ip7z.7zip"
+name = "7zip"
+version = "26.06"
+description = "7zip"
+
+[bundle]
+
+[[file]]
+from = "bin/7z"
+to = "/System/POSIX/bin/7z"
