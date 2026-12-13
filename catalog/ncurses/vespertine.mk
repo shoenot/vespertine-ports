@@ -1,27 +1,24 @@
 .DEFAULT_GOAL := install
 
-PORTS_DIR := $(abspath ..)
-BUILD := $(abspath ../../target/ports/ncurses-build)
+BUILD ?= build-vespertine
 SOURCE := $(CURDIR)
-TARGET_CC := $(PORTS_DIR)/vespertine-cc
 HOST_TRIPLET := x86_64-vespertine-linux-gnu
 TERMINFO_DIR := /System/POSIX/share/terminfo
 
 .PHONY: build install clean
 
-$(BUILD)/config.status: configure vespertine.mk $(TARGET_CC) \
-                        $(PORTS_DIR)/x86_64-vespertine-base.cfg \
-                        $(PORTS_DIR)/x86_64-vespertine.cfg
+$(BUILD)/config.status: configure vespertine.mk
 	mkdir -p "$(BUILD)"
 	cd "$(BUILD)" && \
-	    CC="$(TARGET_CC)" AR=llvm-ar RANLIB=llvm-ranlib \
+	    CC="$(VESPERTINE_CC)" AR=llvm-ar RANLIB=llvm-ranlib \
 	    CPPFLAGS="-D_GNU_SOURCE" \
-		cf_cv_working_poll=yes \
+	    cf_cv_working_poll=yes \
 	    "$(SOURCE)/configure" \
 	      --build="$$(sh "$(SOURCE)/config.guess")" --host="$(HOST_TRIPLET)" \
 	      --prefix=/System --libdir=/System/Libraries \
 	      --includedir=/System/Headers \
 	      --enable-widec --with-shared --with-build-cc=cc \
+	      --enable-pc-files --with-pkg-config-libdir=/System/Libraries/pkgconfig \
 	      --without-normal --without-debug --without-cxx --without-cxx-binding \
 	      --without-ada --without-progs --without-tests --without-manpages \
 	      --without-gpm --disable-db-install \

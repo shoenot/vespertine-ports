@@ -1,27 +1,17 @@
 .DEFAULT_GOAL := package
 
 APP_NAME := nano
-PORTS_DIR := $(abspath ..)
-BUILD := $(abspath ../../target/ports/nano-build)
+BUILD ?= build-vespertine
 SOURCE := $(CURDIR)
-TARGET_CC := $(PORTS_DIR)/vespertine-cc
 HOST_TRIPLET := x86_64-vespertine-linux-gnu
 BINARY_PATH := $(BUILD)/src/nano
 
-.PHONY: build clean
+.PHONY: build clean install-posix-data
 
-$(BUILD)/config.status: configure vespertine.mk $(TARGET_CC) \
-                        $(PORTS_DIR)/x86_64-vespertine-base.cfg \
-                        $(PORTS_DIR)/x86_64-vespertine.cfg
+$(BUILD)/config.status: configure vespertine.mk
 	mkdir -p "$(BUILD)"
-	@set -eu; \
-	    header=$$(find "$(NCURSES_SDK)/Headers" -name curses.h -print -quit); \
-	    test -n "$$header"; \
-	    cd "$(BUILD)"; \
-	    CC="$(TARGET_CC)" AR=llvm-ar RANLIB=llvm-ranlib \
-	    LDFLAGS="-L$(NCURSES_SDK)/Libraries -Wl,-rpath-link,$(NCURSES_SDK)/Libraries" \
-	    NCURSESW_CFLAGS="-I$$(dirname "$$header")" \
-	    NCURSESW_LIBS="-L$(NCURSES_SDK)/Libraries -lncursesw" \
+	cd "$(BUILD)" && \
+	    CC="$(VESPERTINE_CC)" AR=llvm-ar RANLIB=llvm-ranlib \
 	    "$(SOURCE)/configure" \
 	      --build="$$(sh "$(SOURCE)/config.guess")" --host="$(HOST_TRIPLET)" \
 	      --prefix=/System \
@@ -29,10 +19,7 @@ $(BUILD)/config.status: configure vespertine.mk $(TARGET_CC) \
 	      --datadir=/System/POSIX/share \
 	      --enable-utf8 --disable-nls --disable-libmagic --disable-maintainer-mode
 
-.PHONY: install-posix-data
-
 package: install-posix-data
-NCURSES_SDK = $(SYSROOT)/System
 install-posix-data: $(BUILD)/config.status
 	$(MAKE) -C "$(BUILD)/syntax" DESTDIR="$(DESTDIR)" install-data
 
