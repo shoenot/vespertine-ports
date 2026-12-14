@@ -1,0 +1,10 @@
+[application]
+name = "head"
+id = "ports.openbsd.head"
+version = "1.25"
+
+[entrypoints.main]
+binary = "head"
+
+[arguments]
+rights = ["read"]

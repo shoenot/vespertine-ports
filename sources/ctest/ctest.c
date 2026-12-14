@@ -468,6 +468,12 @@ static int spawn_child(int argc, char **argv)
             && write(1, message, sizeof message - 1) == (ssize_t)(sizeof message - 1) ? 0 : 1;
     }
 
+    if (strcmp(mode, "spawn-child-stdin-null") == 0) {
+        /* stdin is /dev/null; stdout stays whatever the parent had */
+        char byte;
+        return read(0, &byte, 1) == 0 ? 0 : 1;
+    }
+
     if (strcmp(mode, "spawn-child-exit") == 0)
         return fd;
     if (strcmp(mode, "spawn-child-closed") == 0)
@@ -1242,15 +1248,16 @@ static int null_test(void)
 
     pid = vfork();
     if (pid == 0) {
-        /* the way a shell redirects */
-        int null = open("/dev/null", O_RDWR);
-        if (null < 0 || dup2(null, 0) < 0 || dup2(null, 1) < 0)
+        /* the way a shell gives a background job /dev/null as stdin */
+        close(0);
+        if (open("/dev/null", O_RDONLY) != 0)
             _exit(101);
-        char *argv[] = {"ctest", "spawn-child-null", NULL};
+        char *argv[] = {"ctest", "spawn-child-stdin-null", NULL};
         execv(SPAWN_SELF, argv);
         _exit(100);
     }
-    spawn_expect(exited_with(vfork_wait(pid), 0), "through a vfork child's dup2");
+    spawn_expect(exited_with(vfork_wait(pid), 0), "close(0) then open() takes fd 0, through a vfork child");
+    spawn_expect(fcntl(0, F_GETFD) != -1, "the vfork child's close(0) left our stdin alone");
 
     if (spawn_failures)
         printf("null: %d FAILED\n", spawn_failures);

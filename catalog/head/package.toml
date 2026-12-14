@@ -1,0 +1,8 @@
+[package]
+id = "ports.openbsd.head"
+name = "head"
+version = "1.25"
+
+[[file]]
+from = "bin/head"
+to = "/System/POSIX/bin/head"

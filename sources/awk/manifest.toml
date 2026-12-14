@@ -1,0 +1,10 @@
+[application]
+name = "awk"
+id = "ports.openbsd.awk"
+version = "1.16"
+
+[entrypoints.main]
+binary = "awk"
+ 
+[arguments]
+rights = ["read"]

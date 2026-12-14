@@ -1,0 +1,11 @@
+[package]
+id = "ports.openbsd.awk"
+name = "awk"
+version = "1.74"
+description = "awk"
+
+[bundle]
+
+[[file]]
+from = "bin/awk"
+to = "/System/POSIX/bin/awk"

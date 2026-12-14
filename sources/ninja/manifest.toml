@@ -1,0 +1,39 @@
+[application]
+name = "ninja"
+id = "ports.ninja-build.ninja"
+version = "1.13.2"
+
+[entrypoints.main]
+binary = "ninja"
+
+[[bind]]
+account = true
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
+
+[[bind]]
+capability = "spawn"
+
+[[bind]]
+device = "Null"
+at = "/dev/null"
+rights = ["read", "write"]
+
+[[bind]]
+tree = "/System/POSIX/bin"
+at = "/bin"
+rights = ["traverse", "list", "read", "execute"]
+
+[[bind]]
+tree = "/System/POSIX/bin"
+at = "/usr/bin"
+rights = ["traverse", "list", "read", "execute"]
+
+[[accept]]
+capability = "term-control"
+optional = true
+
+[arguments]
+rights = ["read"]
+
+[cwd]
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]

@@ -1,0 +1,10 @@
+[application]
+name = "tail"
+id = "ports.openbsd.tail"
+version = "1.24"
+
+[entrypoints.main]
+binary = "tail"
+
+[arguments]
+rights = ["read"]

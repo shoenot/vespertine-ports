@@ -1,0 +1,11 @@
+[package]
+id = "ports.ninja-build.ninja"
+name = "ninja"
+version = "1.13.2"
+description = "ninja"
+
+[bundle]
+
+[[file]]
+from = "bin/ninja"
+to = "/System/POSIX/bin/ninja"
