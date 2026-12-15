@@ -1,0 +1,15 @@
+[package]
+id = "ports.llvm.clang"
+name = "clang"
+version = "23.1.4"
+description = "C and C++ compiler"
+
+[bundle]
+
+[[tree]]
+from = "System/Libraries/clang"
+to = "/System/Libraries/clang"
+
+[[file]]
+from = "bin/clang"
+to = "/System/POSIX/bin/clang"

@@ -1,0 +1,11 @@
+[package]
+id = "ports.llvm.lld"
+name = "lld"
+version = "23.1.4"
+description = "LLVM linker"
+
+[bundle]
+
+[[file]]
+from = "bin/ld.lld"
+to = "/System/POSIX/bin/ld.lld"

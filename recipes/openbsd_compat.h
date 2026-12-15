@@ -46,21 +46,6 @@ chflagsat(int dirfd, const char *path, unsigned int flags, int atflags)
         return 0;
 }
 
-extern char *__progname;        /* set by mlibc at startup */
-
-static inline const char *
-getprogname(void)
-{
-        return __progname;
-}
-
-static inline void
-setprogname(const char *name)
-{
-        const char *slash = strrchr(name, '/');
-        __progname = (char *)(slash ? slash + 1 : name);
-}
-
 static inline int
 adjtime(const struct timeval *delta, struct timeval *olddelta)
 {

@@ -425,6 +425,33 @@ index 1e6308cc8..7d31df588 100644
  #elif defined(_LIBCPP_USING_DEV_RANDOM)
  #  include <fcntl.h>
  #  include <unistd.h>
+diff --git a/libcxxabi/src/cxa_thread_atexit.cpp b/libcxxabi/src/cxa_thread_atexit.cpp
+index 402a52c74..859732ff2 100644
+--- a/libcxxabi/src/cxa_thread_atexit.cpp
++++ b/libcxxabi/src/cxa_thread_atexit.cpp
+@@ -106,7 +106,7 @@ namespace {
+ 
+ #endif // HAVE___CXA_THREAD_ATEXIT_IMPL
+ 
+-#if defined(__linux__) || defined(__Fuchsia__)
++#if defined(__linux__) || defined(__Fuchsia__) || defined(__Vespertine__)
+ extern "C" {
+ 
+   _LIBCXXABI_FUNC_VIS int __cxa_thread_atexit(Dtor dtor, void* obj, void* dso_symbol) throw() {
+diff --git a/llvm/include/llvm/ADT/bit.h b/llvm/include/llvm/ADT/bit.h
+index 3ac23d6d4..2f625eb96 100644
+--- a/llvm/include/llvm/ADT/bit.h
++++ b/llvm/include/llvm/ADT/bit.h
+@@ -30,7 +30,8 @@
+ 
+ #if defined(__linux__) || defined(__GNU__) || defined(__HAIKU__) ||            \
+     defined(__Fuchsia__) || defined(__EMSCRIPTEN__) || defined(__NetBSD__) ||  \
+-    defined(__OpenBSD__) || defined(__DragonFly__) || defined(__managarm__)
++    defined(__OpenBSD__) || defined(__DragonFly__) || defined(__managarm__) || \
++    defined(__Vespertine__)
+ #include <endian.h>
+ #elif defined(_AIX)
+ #include <sys/machine.h>
 diff --git a/llvm/include/llvm/TargetParser/Triple.h b/llvm/include/llvm/TargetParser/Triple.h
 index c5af23252..568c49579 100644
 --- a/llvm/include/llvm/TargetParser/Triple.h
@@ -460,3 +487,53 @@ index bbc03b318..e3d66185a 100644
  
  #undef TRIPLE_OS
  #undef TRIPLE_OS_ALIAS
+diff --git a/llvm/lib/Support/Unix/Path.inc b/llvm/lib/Support/Unix/Path.inc
+index d01967330..5e84702ea 100644
+--- a/llvm/lib/Support/Unix/Path.inc
++++ b/llvm/lib/Support/Unix/Path.inc
+@@ -53,6 +53,8 @@ extern char **environ;
+ #elif defined(__MVS__)
+ #include "llvm/Support/AutoConvert.h"
+ #include <sys/ps.h>
++#elif defined(__Vespertine__)
++#include <sys/auxv.h>
+ #endif
+ 
+ // Both stdio.h and cstdio are included via different paths and
+@@ -130,7 +132,7 @@ const file_t kInvalidFile = -1;
+     defined(__CYGWIN__) || defined(__DragonFly__) || defined(_AIX) ||          \
+     defined(__GNU__) ||                                                        \
+     (defined(__sun__) && defined(__svr4__) || defined(__HAIKU__)) ||           \
+-    defined(__managarm__)
++    defined(__managarm__) || defined(__Vespertine__)
+ static int test_dir(char ret[PATH_MAX], const char *dir, const char *bin) {
+   struct stat sb;
+   char fullpath[PATH_MAX];
+@@ -287,6 +289,17 @@ std::string getMainExecutable(const char *argv0, void *MainAddr) {
+   // Fall back to the classical detection.
+   if (getprogpath(exe_path, argv0))
+     return exe_path;
++#elif defined(__Vespertine__)
++  // AT_EXECFN is the path our spawner opened, in our own view. Launches that
++  // don't pass one (Dawn, for now) fall back to resolving argv[0].
++  if (const char *execfn = reinterpret_cast<const char *>(getauxval(AT_EXECFN))) {
++    char real_path[PATH_MAX];
++    if (realpath(execfn, real_path))
++      return real_path;
++  }
++  char exe_path[PATH_MAX];
++  if (getprogpath(exe_path, argv0) != NULL)
++    return exe_path;
+ #elif defined(__OpenBSD__) || defined(__HAIKU__)
+   char exe_path[PATH_MAX];
+   // argv[0] only
+@@ -519,6 +532,9 @@ static bool is_local_impl(struct STATVFS &Vfs) {
+ #elif defined(__Fuchsia__)
+   // Fuchsia doesn't yet support remote filesystem mounts.
+   return true;
++#elif defined(__Vespertine__)
++  // Vespertine doesn't yet support remote filesystem mounts.
++  return true;
+ #elif defined(__EMSCRIPTEN__)
+   // Emscripten doesn't currently support remote filesystem mounts.
+   return true;

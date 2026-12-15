@@ -1,0 +1,8 @@
+[package]
+id = "ports.openbsd.tail"
+name = "tail"
+version = "1.24"
+
+[[file]]
+from = "bin/tail"
+to = "/System/POSIX/bin/tail"

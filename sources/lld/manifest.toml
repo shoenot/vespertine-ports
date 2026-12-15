@@ -1,0 +1,18 @@
+[application]
+name = "lld"
+id = "ports.llvm.lld"
+version = "23.1.4"
+
+[entrypoints.main]
+binary = "ld.lld"
+posix = true
+
+[[bind]]
+account = true
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
+
+[arguments]
+rights = ["read"]
+
+[cwd]
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
