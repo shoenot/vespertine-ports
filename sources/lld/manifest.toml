@@ -5,11 +5,15 @@ version = "23.1.4"
 
 [entrypoints.main]
 binary = "ld.lld"
-posix = true
 
 [[bind]]
 account = true
 rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
+
+[[bind]]
+tree = "/Temp"
+at = "/tmp"
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
 
 [arguments]
 rights = ["read"]

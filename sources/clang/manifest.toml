@@ -15,14 +15,14 @@ rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "ex
 
 # the driver spawns ld.lld
 [[bind]]
-capability = "spawn"
+capability = "launch"
 
 [[bind]]
 device = "Null"
 at = "/dev/null"
 rights = ["read", "write"]
 
-# finds itself and ld.lld here when launched by name (argv[0] on PATH)
+# The driver still searches PATH for ld.lld.
 [[bind]]
 tree = "/System/POSIX/bin"
 at = "/bin"
@@ -30,12 +30,18 @@ rights = ["traverse", "list", "read", "execute"]
 
 [[bind]]
 tree = "/System/Headers"
+independent = true
 rights = ["traverse", "list", "read"]
 
 # coloured diagnostics
 [[accept]]
 capability = "term-control"
 optional = true
+
+[[bind]]
+tree = "/Temp"
+at = "/tmp"
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
 
 [arguments]
 rights = ["read"]

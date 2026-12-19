@@ -6,12 +6,15 @@ version = "1.39.0"
 [entrypoints.main]
 binary = "hush"
 
+[entrypoints.sh]
+binary = "sh"
+
 [[bind]]
 account = true
 rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
 
 [[bind]]
-capability = "spawn"
+capability = "launch"
 
 [[bind]]
 device = "Null"
@@ -28,13 +31,14 @@ tree = "/System/POSIX/bin"
 at = "/usr/bin"
 rights = ["traverse", "list", "read", "execute"]
 
-[[bind]]
-tree = "/System/Headers"
-rights = ["traverse", "list", "read"]
-
 [[accept]]
 capability = "term-control"
 optional = true
+
+[[bind]]
+tree = "/Temp"
+at = "/tmp"
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
 
 [arguments]
 rights = ["read"]

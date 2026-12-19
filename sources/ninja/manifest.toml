@@ -11,7 +11,7 @@ account = true
 rights = ["traverse", "list", "read", "write", "create", "remove", "mutate", "execute"]
 
 [[bind]]
-capability = "spawn"
+capability = "launch"
 
 [[bind]]
 device = "Null"
@@ -31,6 +31,11 @@ rights = ["traverse", "list", "read", "execute"]
 [[accept]]
 capability = "term-control"
 optional = true
+
+[[bind]]
+tree = "/Temp"
+at = "/tmp"
+rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
 
 [arguments]
 rights = ["read"]

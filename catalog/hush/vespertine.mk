@@ -9,6 +9,7 @@ BB_MAKE = $(MAKE) CC='clang --config $(CLANG_CONFIG)' LD=ld.lld HOSTCC=cc
 build:
 	KCONFIG_ALLCONFIG=hush.config $(BB_MAKE) allnoconfig
 	$(BB_MAKE) busybox
+	install -Dm755 busybox "$(DESTDIR)/bin/sh"
 
 clean:
 	$(MAKE) distclean

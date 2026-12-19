@@ -12,7 +12,7 @@ service = "VRegistry"
 rights = ["read", "write", "create"]
 
 [[bind]]
-capability = "spawn"
+capability = "launch"
 
 [[bind]]
 tree = "/Programs/ctest.app"

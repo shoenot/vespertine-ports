@@ -7,7 +7,7 @@ description = "hush"
 [bundle]
 
 [[file]]
-from = "bin/hush"
+from = "bin/sh"
 to = "/System/POSIX/bin/sh"
 
 [[file]]

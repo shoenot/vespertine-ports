@@ -14,8 +14,7 @@
 #include <unistd.h>
 #include <poll.h>
 #include <signal.h>
-#include <vespertine/pipeline.h>
-#include <vespertine/service.h>
+#include <vespertine/vespertine.h>
 
 #define CAP_VREG_CONNECT       0x2101
 #define VREG_COUNT             0x4a04

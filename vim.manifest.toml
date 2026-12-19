@@ -24,7 +24,7 @@ home = true
 rights = ["traverse", "list", "read", "write", "create", "remove", "mutate"]
 
 [[bind]]
-capability = "spawn"
+capability = "launch"
 
 [[bind]]
 device = "Null"
